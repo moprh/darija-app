@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darija — Transcription & Traduction</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <header>
+    <div class="logo">
+      <div class="logo-flag">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" fill="#c1272d" />
+          <polygon fill="none" stroke="#006233" stroke-width="25" stroke-miterlimit="10"
+            points="256,120 297.8,248.8 433.2,248.8 323.6,328.4 365.4,457.2 256,377.6 146.6,457.2 188.4,328.4 78.8,248.8 214.2,248.8" />
+        </svg>
+      </div>
+      <div>
+        <h1>Darija AI</h1>
+        <p class="subtitle">Transcription &amp; Traduction</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Input section -->
+    <section class="input-section">
+
+      <!-- File upload -->
+      <div class="card" id="upload-card">
+        <h2>Fichier audio</h2>
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="audio-file" accept="audio/*" hidden />
+          <div class="drop-icon">🎵</div>
+          <p>Glissez un fichier ici ou <button class="link-btn" id="browse-btn">parcourez</button></p>
+          <p class="hint">WAV, OGG, FLAC recommandés</p>
+        </div>
+        <div class="file-info hidden" id="file-info">
+          <span class="file-name" id="file-name"></span>
+          <button class="icon-btn" id="clear-file" title="Supprimer">✕</button>
+        </div>
+      </div>
+
+      <!-- Microphone -->
+      <div class="card" id="mic-card">
+        <h2>Microphone</h2>
+        <div class="mic-area">
+          <button class="mic-btn" id="mic-btn" title="Enregistrer">
+            <span class="mic-icon">🎙️</span>
+          </button>
+          <div class="mic-status">
+            <p id="mic-label">Cliquez pour enregistrer</p>
+            <p class="timer hidden" id="mic-timer">00:00</p>
+          </div>
+        </div>
+        <div class="recording-info hidden" id="rec-info">
+          <span class="rec-dot"></span>
+          <span id="rec-label">Enregistrement en cours…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action buttons -->
+    <section class="actions">
+      <button class="btn btn-secondary" id="btn-transcribe" disabled>
+        Transcrire seulement
+      </button>
+      <button class="btn btn-primary" id="btn-process" disabled>
+        ▶ Transcrire + Traduire
+      </button>
+    </section>
+
+    <!-- Status -->
+    <div class="status hidden" id="status">
+      <div class="spinner"></div>
+      <span id="status-text">Traitement en cours…</span>
+    </div>
+
+    <!-- Results -->
+    <section class="results hidden" id="results">
+      <div class="result-card" id="card-latin">
+        <div class="result-header">
+          <span class="badge badge-latin">Latin</span>
+          <button class="copy-btn" data-target="text-latin" title="Copier">📋</button>
+        </div>
+        <p class="result-text" id="text-latin" dir="ltr"></p>
+      </div>
+
+      <div class="result-card" id="card-arabic">
+        <div class="result-header">
+          <span class="badge badge-arabic">العربية</span>
+          <button class="copy-btn" data-target="text-arabic" title="Copier">📋</button>
+        </div>
+        <p class="result-text" id="text-arabic" dir="rtl" lang="ar"></p>
+      </div>
+
+      <div class="result-card" id="card-french">
+        <div class="result-header">
+          <span class="badge badge-french">Français</span>
+          <button class="copy-btn" data-target="text-french" title="Copier">📋</button>
+        </div>
+        <p class="result-text" id="text-french" dir="ltr"></p>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <div class="error-box hidden" id="error-box">
+      <span>⚠️</span>
+      <span id="error-text"></span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
